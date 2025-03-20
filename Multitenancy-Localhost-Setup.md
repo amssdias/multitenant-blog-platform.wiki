@@ -1,0 +1,54 @@
+# Setting Up Django Multitenancy on Localhost
+
+## Why This is Needed
+By default, browsers block cookies for **localhost** when using subdomains (e.g., `dev.localhost.com`). This issue does not happen in production, but for local development, you need to configure your system to recognize a custom domain.
+
+## Steps to Set Up Localhost with a Custom Domain
+
+### 1. Update Your Hosts File
+To make `dev.localhost.com` (or any other subdomain) work on your local machine, you need to update your **hosts file**:
+
+#### On macOS/Linux:
+```sh
+sudo nano /etc/hosts
+```
+#### On Windows:
+Open Notepad as Administrator and edit:
+```
+C:\Windows\System32\drivers\etc\hosts
+```
+
+Add this line at the end of the file:
+```
+127.0.0.1    dev.localhost.com
+```
+Save and exit.
+
+**Note:** If you want to sign up to create a new subdomain (e.g., `myblog.localhost.com`), you must also add it to your hosts file before accessing it:
+```
+127.0.0.1    myblog.localhost.com
+```
+
+### 2. Run Django with the Custom Domain
+Run your Django development server using the custom domain:
+```sh
+python manage.py runserver dev.localhost.com:8000
+```
+
+### 3. Configure Django Settings
+Ensure your `settings.py` allows this domain:
+```python
+ALLOWED_HOSTS = ["dev.localhost.com"]
+SESSION_COOKIE_DOMAIN = ".localhost.com"  # Allows subdomains to share cookies
+```
+
+### 4. Clear Cookies if Necessary
+If you previously had issues with sessions or cookies, clearing your browser cookies for `localhost` can help.
+
+## Additional Notes
+- In production, subdomains will work fine, so this setup is **only for local development**.
+- You can define multiple subdomains in the hosts file if needed (e.g., `blog1.localhost.com`, `blog2.localhost.com`).
+- If using **HTTPS locally**, tools like mkcert or Caddy can help generate local SSL certificates.
+
+Now you should be able to work with Django multitenancy locally without session or cookie issues! 🚀
+
