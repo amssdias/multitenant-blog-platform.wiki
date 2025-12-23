@@ -43,6 +43,16 @@ Run Django normally:
 python manage.py runserver
 ```
 
+#### Access the app using HTTP (not HTTPS):
+
+- Public schema:
+`http://bloggies.test:8000`
+- Tenant schema example:
+`http://cars.bloggies.test:8000`
+
+⚠️ Important: Django’s development server does not support HTTPS by default.
+Always use http:// locally, otherwise you may see ERR_SSL_PROTOCOL_ERROR.
+
 
 #### Why we use a custom domain (instead of localhost)
 
@@ -56,11 +66,22 @@ Browsers treat localhost as a special case, and cookie behavior on localhost (an
 By using a custom domain like dev.localhost.com and tenant subdomains like cars.dev.localhost.com, cookies behave like they do in production, and we can safely set them for the parent domain (e.g. .dev.localhost.com) so they work across all tenant subdomains.
 
 ### 3. Configure Django Settings
-Ensure your `settings.py` allows this domain:
+
+Update settings.py to allow the custom domain and subdomains:
+
 ```python
-ALLOWED_HOSTS = ["dev.localhost.com"]
-SESSION_COOKIE_DOMAIN = ".localhost.com"  # Allows subdomains to share cookies
+ALLOWED_HOSTS = [
+    "bloggies.test",
+    ".bloggies.test",
+]
+
+SESSION_COOKIE_DOMAIN = ".bloggies.test" # Allows subdomains to share cookies
+CSRF_COOKIE_DOMAIN = ".bloggies.test"
+
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
 ```
+
 
 ### 4. Clear Cookies if Necessary
 If you previously had issues with sessions or cookies, clearing your browser cookies for `localhost` can help.
