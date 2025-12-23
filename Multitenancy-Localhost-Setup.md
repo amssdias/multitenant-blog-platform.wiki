@@ -6,7 +6,10 @@ By default, browsers block cookies for **localhost** when using subdomains (e.g.
 ## Steps to Set Up Localhost with a Custom Domain
 
 ### 1. Update Your Hosts File
-To make `dev.localhost.com` (or any other subdomain) work on your local machine, you need to update your **hosts file**:
+
+We use a **custom local domain** instead of `localhost` so cookies can be shared across subdomains (just like in production).
+
+To make `dev.bloggies.com` (or any other subdomain) work on your local machine, you need to update your **hosts file**:
 
 #### On macOS/Linux:
 ```sh
@@ -18,22 +21,28 @@ Open Notepad as Administrator and edit:
 C:\Windows\System32\drivers\etc\hosts
 ```
 
-Add this line at the end of the file:
+Add this line at the end of the file (**Note:** If you want to sign up to create a new subdomain (e.g., `dev.bloggies.test`), you must also add it to your hosts file before accessing it):
 ```
-127.0.0.1    dev.localhost.com
+127.0.0.1    bloggies.test
+127.0.0.1    dev.bloggies.test
 ```
 Save and exit.
 
-**Note:** If you want to sign up to create a new subdomain (e.g., `myblog.localhost.com`), you must also add it to your hosts file before accessing it:
+#### Save the file, then flush DNS (Windows):
 ```
-127.0.0.1    myblog.localhost.com
+ipconfig /flushdns
 ```
 
-### 2. Run Django with the Custom Domain
-Run your Django development server using the custom domain:
+Note: Windows does not support wildcards in the hosts file.
+
+
+### 2. Run Django Development Server
+
+Run Django normally:
 ```sh
-python manage.py runserver dev.localhost.com:8000
+python manage.py runserver
 ```
+
 
 #### Why we use a custom domain (instead of localhost)
 
