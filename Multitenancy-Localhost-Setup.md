@@ -35,6 +35,17 @@ Run your Django development server using the custom domain:
 python manage.py runserver dev.localhost.com:8000
 ```
 
+#### Why we use a custom domain (instead of localhost)
+
+We run Django under a custom domain (e.g. dev.localhost.com) because this project uses subdomains (tenants) and authentication stored in cookies.
+Browsers treat localhost as a special case, and cookie behavior on localhost (and especially across *.localhost subdomains) can be inconsistent. In practice, this causes issues such as:
+
+- Cookies set on localhost not being sent to subdomains like cars.localhost
+- Inability to reliably share cookies across tenant subdomains (domain-scoped cookies)
+- Auth/session cookies not persisting when redirecting between subdomains
+
+By using a custom domain like dev.localhost.com and tenant subdomains like cars.dev.localhost.com, cookies behave like they do in production, and we can safely set them for the parent domain (e.g. .dev.localhost.com) so they work across all tenant subdomains.
+
 ### 3. Configure Django Settings
 Ensure your `settings.py` allows this domain:
 ```python
