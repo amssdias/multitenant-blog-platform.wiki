@@ -28,7 +28,7 @@ Add this line at the end of the file (**Note:** If you want to sign up to create
 ```
 Save and exit.
 
-#### Save the file, then flush DNS (Windows):
+#### Flush DNS (Windows):
 ```
 ipconfig /flushdns
 ```
