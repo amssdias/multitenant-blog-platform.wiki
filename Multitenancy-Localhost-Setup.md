@@ -65,9 +65,13 @@ ALLOWED_HOSTS = [
 ]
 
 SESSION_COOKIE_DOMAIN = ".bloggies.test" # Allows subdomains to share cookies
-CSRF_COOKIE_DOMAIN = ".bloggies.test"
+CSRF_COOKIE_DOMAIN = ".bloggies.test" # Share the CSRF cookie across all subdomains
 
+# Allow cookies on normal navigation and redirects between subdomains
+# (safe default for local dev and most production apps)
 SESSION_COOKIE_SAMESITE = "Lax"
+
+# Same rule for the CSRF cookie to avoid CSRF errors on subdomain redirects
 CSRF_COOKIE_SAMESITE = "Lax"
 ```
 
