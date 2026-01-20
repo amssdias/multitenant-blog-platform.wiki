@@ -19,6 +19,34 @@ This avoids:
 - Cross-tenant authentication issues
 - Schema coupling
 
+## Why the Tenant ID Is Stored in the Session
+
+This is a **core design decision**.
+
+Django authentication alone only answers:
+
+> “Is the user logged in?”
+
+It does **not** answer:
+
+> “Is the user allowed to access _this_ tenant?”
+
+Because:
+
+- The same session cookie is shared across subdomains
+- `request.user.is_authenticated` stays `True` on **any tenant**
+- `LoginRequiredMixin` alone cannot prevent cross-tenant access
+
+### Solution
+
+When the user logs in, the **active tenant ID** is explicitly stored in the session:
+
+```
+auth_tenant_id = <tenant.id>
+```
+
+This creates a **trusted reference** that can be checked on every request, independent of schema.
+
 ## Login Flow
 
 1. User logs in via Django’s auth system (public schema)
