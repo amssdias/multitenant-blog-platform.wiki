@@ -98,3 +98,7 @@ Avoid:
 - Inline JavaScript overrides
 - Editor configuration scattered across the codebase
 
+## Documentation
+
+- [Summernote](https://summernote.org/)
+- [Django summernotes](https://github.com/lqez/django-summernote)
